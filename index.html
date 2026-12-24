@@ -1143,7 +1143,9 @@
   <div class="hidden-video-card" id="hidden-video-card" role="button" tabindex="0" aria-label="Click to reveal hidden holiday video">
     <span class="peek-badge" id="peek-badge">Click to reveal</span>
     <div class="video-frame">
-      <video id="holiday-video" src="video_1.mp4" autoplay loop playsinline controls></video>
+      <video id="holiday-video" autoplay loop muted playsinline controls preload="auto">
+        <source src="./video_1.mp4" type="video/mp4" />
+      </video>
       <div class="video-fallback" id="video-fallback">
         <strong>Place <code>video_1.mp4</code> next to <code>index.html</code></strong>
         <span>Your animated Merry Christmas video will play right here with automatic white-margin blending.</span>
