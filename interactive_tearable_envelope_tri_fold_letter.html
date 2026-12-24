@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For JP — Holiday Letter</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --env-w: 420px;
+      --env-h: 272px;
+      --strip-h: 48px;
+      --p: 100%;
+      --cream: #fbf6ea;
+      --env-base: #efe3c8;
+      --ink: #2b2623;
+      --ink-soft: #5c534a;
+      --crimson: #b8332a;
+      --crimson-dark: #92231c;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Vintage slate navy & dusty denim checkerboard with 8-pointed stars and tactile grain */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 88px;
+      background-color: #34495e;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cdefs%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.09'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3C/defs%3E%3Crect width='110' height='110' x='0' y='0' fill='%232c3e52'/%3E%3Crect width='110' height='110' x='110' y='0' fill='%233f6282'/%3E%3Crect width='110' height='110' x='0' y='110' fill='%234a6d8c'/%3E%3Crect width='110' height='110' x='110' y='110' fill='%2334495e'/%3E%3Cg fill='%23f8f6ea'%3E%3Cpath transform='translate(55,55) scale(0.95)' d='M0-26 L5-8 L22-16 L9-2 L26,4 L8,7 L15,24 L0,10 L-15,24 L-8,7 L-26,4 L-9-2 L-22-16 L-5-8 Z'/%3E%3Cpath transform='translate(165,165) scale(0.95)' d='M0-26 L5-8 L22-16 L9-2 L26,4 L8,7 L15,24 L0,10 L-15,24 L-8,7 L-26,4 L-9-2 L-22-16 L-5-8 Z'/%3E%3Cpath transform='translate(165,55) scale(0.68)' d='M0-24 L4.5-7 L20-14 L8-2 L24,3.5 L7,6.5 L14,22 L0,9 L-14,22 L-7,6.5 L-24,3.5 L-8-2 L-20-14 L-4.5-7 Z' opacity='0.94'/%3E%3Cpath transform='translate(55,165) scale(0.68)' d='M0-24 L4.5-7 L20-14 L8-2 L24,3.5 L7,6.5 L14,22 L0,9 L-14,22 L-7,6.5 L-24,3.5 L-8-2 L-20-14 L-4.5-7 Z' opacity='0.94'/%3E%3C/g%3E%3Crect width='220' height='220' filter='url(%23grain)' opacity='0.75'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+      user-select: none;
+    }
+
+    /* Stage */
+    .stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+      min-height: 360px;
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* 2. Envelope Scene */
+    .scene {
+      position: relative;
+      width: var(--env-w);
+      max-width: 92vw;
+      height: var(--env-h);
+      transform: rotate(-2deg);
+      transform-style: preserve-3d;
+      will-change: transform;
+      filter: drop-shadow(0 24px 36px rgba(15, 25, 36, 0.48));
+      pointer-events: auto;
+    }
+
+    /* 2. Envelope Scene */
+    .scene {
+      position: relative;
+      width: var(--env-w);
+      max-width: 92vw;
+      height: var(--env-h);
+      transform: rotate(-2deg);
+      transform-style: preserve-3d;
+      will-change: transform;
+      filter: drop-shadow(0 24px 36px rgba(15, 25, 36, 0.48));
+    }
+
+    @media (max-width: 460px) {
+      .scene {
+        height: 60vw;
+        max-height: 272px;
+      }
+      :root {
+        --strip-h: 40px;
+      }
+    }
+
+    /* Layering: back(1), letter(2 -> 4 when .letter-out), front(3) */
+    .layer-back {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: 6px;
+      background: linear-gradient(160deg, #e7d8b9 0%, #d8c6a1 100%);
+      border: 1px solid rgba(110, 90, 60, 0.25);
+      box-shadow: inset 0 2px 10px rgba(90, 70, 40, 0.18);
+    }
+
+    .layer-letter {
+      position: absolute;
+      left: 5%;
+      width: 90%;
+      top: 12%;
+      height: 76%;
+      z-index: 2;
+      transform-style: preserve-3d;
+      overflow: visible;
+      will-change: transform;
+    }
+
+    .layer-letter.letter-out {
+      z-index: 4;
+    }
+
+    .layer-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: auto;
+      transform-style: preserve-3d;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    /* Ensures the elf and envelope front completely disappear once opened */
+    .layer-front.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Envelope front body clipped by shared 240-point perforation */
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      border-radius: 0 0 6px 6px;
+      background:
+        radial-gradient(circle at 80% 25%, rgba(255, 252, 240, 0.45), transparent 60%),
+        linear-gradient(180deg, var(--env-base) 0%, #e7d7b6 100%);
+      border: 1px solid rgba(110, 90, 60, 0.28);
+      box-shadow: inset 0 -10px 24px rgba(120, 95, 55, 0.12);
+      clip-path: url(#env-front-clip);
+      -webkit-clip-path: url(#env-front-clip);
+    }
+
+    .envelope-body::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: calc(var(--strip-h) + 12px);
+      bottom: 12px;
+      border: 1px solid rgba(140, 112, 74, 0.22);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    /* Postage Stamp */
+    .stamp {
+      position: absolute;
+      top: calc(var(--strip-h) + 22px);
+      right: 22px;
+      width: 58px;
+      height: 68px;
+      background: #f8f3e6;
+      border: 2px dashed rgba(140, 112, 74, 0.42);
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      transform: rotate(3deg);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      pointer-events: none;
+    }
+
+    .stamp-inner {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(184, 51, 42, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--crimson);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      gap: 3px;
+    }
+
+    /* Recipient Address shifted right so it never overlaps the elf */
+    .address-block {
+      position: absolute;
+      left: 40%;
+      right: 24px;
+      top: 56%;
+      transform: translateY(-35%);
+      pointer-events: none;
+    }
+
+    .address-label {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8b7355;
+      margin-bottom: 4px;
+    }
+
+    .address-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(22px, 5vw, 30px);
+      font-style: italic;
+      font-weight: 700;
+      color: #2f2822;
+      line-height: 1.1;
+      border-bottom: 1.5px solid rgba(140, 112, 74, 0.35);
+      padding-bottom: 5px;
+      display: inline-block;
+      min-width: 120px;
+    }
+
+    /* 5. Cute Vintage Felt Elf Sticker strictly inside .layer-front */
+    .elf-sticker {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      width: 116px;
+      height: auto;
+      z-index: 4;
+      pointer-events: none;
+      transform: rotate(-4deg);
+      filter: drop-shadow(0 3px 4px rgba(45, 32, 18, 0.22));
+    }
+
+    @media (max-width: 460px) {
+      .elf-sticker {
+        width: 88px;
+        left: 6px;
+        bottom: 6px;
+      }
+      .address-block {
+        left: 42%;
+      }
+      .stamp {
+        width: 48px;
+        height: 56px;
+        right: 16px;
+      }
+    }
+
+    /* 4. Interactive 3-Part Tear Strip */
+    .strip-zone {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--strip-h);
+      z-index: 6;
+      cursor: grab;
+      touch-action: none;
+      border-radius: 6px 6px 0 0;
+    }
+
+    .strip-zone:active {
+      cursor: grabbing;
+    }
+
+    .strip-zone.torn-away {
+      pointer-events: none;
+    }
+
+    .strip-part {
+      position: absolute;
+      inset: 0;
+      clip-path: url(#tear-strip-clip);
+      -webkit-clip-path: url(#tear-strip-clip);
+      pointer-events: none;
+    }
+
+    /* Part 1: Attached portion */
+    .strip-attached {
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          var(--crimson) 0px,
+          var(--crimson) 10px,
+          #c93f35 10px,
+          #c93f35 20px
+        );
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px 6px 0 0;
+      clip-path: polygon(0 0, var(--p) 0, var(--p) 100%, 0 100%);
+      -webkit-clip-path: polygon(0 0, var(--p) 0, var(--p) 100%, 0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 18px;
+      box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .strip-hint {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff6ea;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* Part 2: Torn curling flap rotating 180deg around var(--p) 100% */
+    .strip-torn {
+      background: linear-gradient(180deg, #f3e8d0 0%, #e1d2b2 100%);
+      border-radius: 6px 6px 0 0;
+      transform-origin: var(--p) 100%;
+      transform: scale(-1, -1);
+      clip-path: polygon(var(--p) 0, 100% 0, 100% 100%, var(--p) 100%);
+      -webkit-clip-path: polygon(var(--p) 0, 100% 0, 100% 100%, var(--p) 100%);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.26);
+      opacity: 0;
+    }
+
+    .strip-torn.active {
+      opacity: 1;
+    }
+
+    /* Part 3: Middle curl highlight seam */
+    .strip-curl {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--p);
+      width: 14px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.28) 0%,
+        rgba(255, 248, 232, 0.92) 45%,
+        rgba(210, 190, 155, 0.85) 65%,
+        rgba(0, 0, 0, 0.22) 100%
+      );
+      pointer-events: none;
+      opacity: 0;
+      border-radius: 3px;
+    }
+
+    .strip-curl.active {
+      opacity: 1;
+    }
+
+    /* Helper caption below envelope */
+    .helper-text {
+      margin-top: 22px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(248, 246, 234, 0.9);
+      text-shadow: 0 1px 4px rgba(10, 20, 30, 0.65);
+      transition: opacity 0.35s ease;
+    }
+
+    /* 6. Tri-Fold Letter — seamless single sheet when unfolded */
+    .letter-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      overflow: visible;
+    }
+
+    .panel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .panel-middle {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--cream);
+      border-radius: 0;
+      z-index: 2;
+      box-shadow: 0 10px 28px rgba(12, 22, 34, 0.24);
+      overflow: visible;
+    }
+
+    /* Enlarged Floating Holiday Stickers (2x bigger, framed off outer corners) */
+    .sticker-dog,
+    .sticker-car {
+      position: absolute;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.82);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 12px 18px rgba(15, 25, 36, 0.28));
+    }
+
+    .sticker-dog {
+      width: 340px;
+      height: auto;
+      left: -175px;
+      bottom: -310px;
+      transform-origin: center center;
+    }
+
+    .sticker-car {
+      width: 380px;
+      height: auto;
+      right: -175px;
+      top: -290px;
+      transform-origin: center center;
+    }
+
+    .layer-letter.unfolded .sticker-dog,
+    .layer-letter.unfolded .sticker-car {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (max-width: 640px) {
+      .sticker-dog {
+        width: 210px;
+        left: -92px;
+        bottom: -210px;
+      }
+      .sticker-car {
+        width: 230px;
+        right: -92px;
+        top: -190px;
+      }
+    }
+
+    /* Peeking Hidden Photo/Video Card tucked behind the unfolded letter */
+    .hidden-video-card {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 290px;
+      max-width: 86vw;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px 12px 18px;
+      box-shadow: 0 18px 42px rgba(10, 18, 28, 0.42);
+      border: 2px solid rgba(248, 246, 234, 0.85);
+      z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+      cursor: pointer;
+      transform: translate(calc(-50% + 148px), calc(-50% - 14px)) rotate(7deg) scale(0.92);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, width 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+
+    .hidden-video-card.peeking {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 1;
+      animation: peekPulse 2.4s ease-in-out infinite;
+    }
+
+    .hidden-video-card.peeking:hover {
+      transform: translate(calc(-50% + 178px), calc(-50% - 22px)) rotate(9deg) scale(0.96);
+    }
+
+    @keyframes peekPulse {
+      0%, 100% {
+        box-shadow: 0 16px 36px rgba(10, 18, 28, 0.42), 0 0 0 0 rgba(240, 200, 80, 0.55);
+      }
+      50% {
+        box-shadow: 0 16px 36px rgba(10, 18, 28, 0.42), 0 0 0 10px rgba(240, 200, 80, 0);
+      }
+    }
+
+    .peek-badge {
+      position: absolute;
+      top: -12px;
+      right: 14px;
+      background: var(--crimson);
+      color: #fff8f0;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+      transition: opacity 0.25s ease;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #e9f2f8;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Subtle crop/blend helper to trim the white right-side margin on Polaroid-style exports */
+    .video-frame video {
+      width: 104%;
+      height: 104%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    .video-fallback {
+      position: absolute;
+      inset: 0;
+      padding: 16px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #f7f1e3 0%, #eae0c7 100%);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, sans-serif;
+      gap: 8px;
+    }
+
+    .video-fallback.show {
+      display: flex;
+    }
+
+    .video-fallback strong {
+      font-size: 14px;
+      color: var(--crimson);
+    }
+
+    .video-fallback span {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .video-caption {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    .btn-back-letter {
+      display: none;
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: #fff8f0;
+      transition: background 0.2s ease;
+    }
+
+    .btn-back-letter:hover {
+      background: var(--crimson-dark);
+    }
+
+    /* Expanded Video Mode */
+    .hidden-video-card.expanded {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 40;
+      width: 640px;
+      max-width: 92vw;
+      padding: 16px 16px 18px;
+      cursor: default;
+      animation: none;
+      transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    }
+
+    .hidden-video-card.expanded .peek-badge {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hidden-video-card.expanded .btn-back-letter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Hide letter + stickers when video is revealed */
+    .layer-letter.letter-hidden {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: translateY(36px) scale(0.92) !important;
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    .layer-front.opened {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    /* Top flap pivots from bottom edge (50% 100%) */
+    .panel-top {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(100% - 0.5px);
+      height: calc(100% + 0.5px);
+      transform-origin: 50% 100%;
+      transform: rotateX(-179.5deg);
+      transform-style: preserve-3d;
+      z-index: 3;
+      will-change: transform;
+    }
+
+    /* Bottom flap pivots from top edge (50% 0%) */
+    .panel-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% - 0.5px);
+      height: calc(100% + 0.5px);
+      transform-origin: 50% 0%;
+      transform: rotateX(179.5deg);
+      transform-style: preserve-3d;
+      z-index: 3;
+      will-change: transform;
+    }
+
+    .panel-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background-color: var(--cream);
+      background-image:
+        linear-gradient(90deg, transparent 0px, transparent 34px, rgba(184, 51, 42, 0.14) 34px, rgba(184, 51, 42, 0.14) 35px, transparent 35px),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 26px,
+          rgba(120, 138, 158, 0.24) 26px,
+          rgba(120, 138, 158, 0.24) 27px
+        );
+      background-position: 0 0, 0 12px;
+      overflow: hidden;
+    }
+
+    .panel-top .panel-front {
+      border-radius: 4px 4px 0 0;
+      border-bottom: 1px solid rgba(160, 140, 108, 0.16);
+    }
+
+    .panel-middle .panel-front {
+      border-bottom: 1px solid rgba(160, 140, 108, 0.16);
+    }
+
+    .panel-bottom .panel-front {
+      border-radius: 0 0 4px 4px;
+    }
+
+    .panel-back {
+      transform: rotateX(180deg);
+      background: linear-gradient(180deg, #f3ead4 0%, #eae0c7 100%);
+    }
+
+    /* Dynamic fold shadows that fade to 0 once completely flat */
+    .fold-shadow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(180deg, rgba(60, 45, 25, 0.22), rgba(60, 45, 25, 0.04));
+      transition: opacity 0.35s ease;
+    }
+
+    .panel-bottom .fold-shadow {
+      background: linear-gradient(0deg, rgba(60, 45, 25, 0.22), rgba(60, 45, 25, 0.04));
+    }
+
+    /* Letter typography strictly locked to 27px ruled lines (no duplicates) */
+    .letter-pad {
+      width: 100%;
+      height: 100%;
+      padding: 12px 30px 12px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      color: var(--ink);
+    }
+
+    .letter-top-pad {
+      justify-content: flex-end;
+      padding-bottom: 12px;
+    }
+
+    .letter-greeting {
+      font-size: clamp(22px, 4.4vw, 28px);
+      font-weight: 700;
+      line-height: 27px;
+      color: #b8860b;
+      background: linear-gradient(135deg, #8b6508 0%, #d4a017 38%, #f0c850 55%, #b8860b 78%, #7a5806 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 0 rgba(255, 248, 220, 0.75)) drop-shadow(0 1px 2px rgba(139, 101, 8, 0.22));
+      letter-spacing: 0.02em;
+      display: inline-block;
+      transform: translateY(-2px);
+    }
+
+    .letter-body {
+      font-size: clamp(14.5px, 3vw, 16.5px);
+      line-height: 27px;
+      color: #3a312a;
+      padding-top: 39px;
+    }
+
+    .letter-body p {
+      margin: 0;
+      line-height: 27px;
+      transform: translateY(-4px);
+    }
+
+    .letter-body p + p {
+      margin-top: 27px;
+    }
+
+    .letter-bottom-pad {
+      justify-content: flex-start;
+      padding-top: 12px;
+    }
+
+    .letter-signature {
+      text-align: right;
+      font-size: clamp(16px, 3.3vw, 20px);
+      line-height: 27px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--crimson);
+      margin-top: 27px;
+      transform: translateY(-4px);
+    }
+
+    /* Seamless unified drop shadow once opened */
+    .layer-letter.unfolded {
+      filter: drop-shadow(0 22px 42px rgba(10, 18, 28, 0.45));
+    }
+
+    .layer-letter.unfolded .panel-middle {
+      box-shadow: none;
+    }
+
+    /* 10. Bottom Floating Pill Controls */
+    .controls {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 50;
+      background: rgba(24, 36, 48, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 246, 234, 0.2);
+      box-shadow: 0 10px 26px rgba(8, 14, 22, 0.42);
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      color: #f8f6ea;
+      background: transparent;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: rgba(248, 246, 234, 0.14);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: #fff8f0;
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-dark);
+    }
+
+    /* Edit Letter Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 24, 34, 0.65);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: #fbf6ea;
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(140, 112, 74, 0.28);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .modal h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: #2b231d;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid rgba(140, 112, 74, 0.38);
+      border-radius: 8px;
+      background: #ffffff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14px;
+      color: var(--ink);
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: 2px solid var(--crimson);
+      border-color: transparent;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .btn-dark {
+      color: var(--ink);
+      background: rgba(140, 112, 74, 0.14);
+    }
+
+    .btn-dark:hover {
+      background: rgba(140, 112, 74, 0.24);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Inline SVG Definitions for 240-point Jagged Perforation Clip Paths -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <clipPath id="env-front-clip" clipPathUnits="objectBoundingBox">
+        <path id="env-front-path" d="M0,0.18 L1,0.18 L1,1 L0,1 Z" />
+      </clipPath>
+      <clipPath id="tear-strip-clip" clipPathUnits="objectBoundingBox">
+        <path id="tear-strip-path" d="M0,0 L1,0 L1,1 L0,1 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <main class="stage">
+    <div class="scene" id="scene">
+
+      <!-- Layer 1: Envelope Back -->
+      <div class="layer-back" id="layer-back"></div>
+
+      <!-- Layer 2 (switches to z-index: 4 via .letter-out): Seamless Tri-Fold Letter -->
+      <div class="layer-letter" id="layer-letter">
+        <div class="letter-shell">
+          <div class="panel panel-middle">
+            <div class="panel-face panel-front">
+              <div class="letter-pad letter-body">
+                <p id="letter-p1">You’re the best gift I could ever ask for. Too bad you’re non-refundable.</p>
+                <p id="letter-p2">Hyvää joulua to my favorite handsome man—even if you are a little lyhyt!, rakas.</p>
+              </div>
+            </div>
+
+            <!-- Top Flap (pivots on bottom edge 50% 100%) -->
+            <div class="panel panel-top" id="panel-top">
+              <div class="panel-face panel-front">
+                <div class="letter-pad letter-top-pad">
+                  <div class="letter-greeting" id="letter-greeting">Dear JP</div>
+                </div>
+                <div class="fold-shadow" id="shadow-top-front"></div>
+              </div>
+              <div class="panel-face panel-back">
+                <div class="fold-shadow" id="shadow-top-back"></div>
+              </div>
+            </div>
+
+            <!-- Bottom Flap (pivots on top edge 50% 0%) -->
+            <div class="panel panel-bottom" id="panel-bottom">
+              <div class="panel-face panel-front">
+                <div class="letter-pad letter-bottom-pad">
+                  <div class="letter-signature" id="letter-signature">Rakkaudella, Pop</div>
+                </div>
+                <div class="fold-shadow" id="shadow-bottom-front"></div>
+              </div>
+              <div class="panel-face panel-back">
+                <div class="fold-shadow" id="shadow-bottom-back"></div>
+              </div>
+            </div>
+
+            <!-- Enlarged Floating Holiday Stickers (shown only when unfolded) -->
+            <svg class="sticker-dog" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Christmas Dalmatian puppy">
+              <!-- Golden star topper -->
+              <path d="M98 18 L104 34 L120 35 L107 45 L112 61 L98 51 L84 61 L89 45 L76 35 L92 34 Z" fill="#f5b935" stroke="#d48c1a" stroke-width="2" stroke-linejoin="round"/>
+              <!-- Tail -->
+              <path d="M52 132 Q32 134 22 126" fill="none" stroke="#f7f4ed" stroke-width="11" stroke-linecap="round"/>
+              <path d="M29 130 Q23 128 20 125" fill="none" stroke="#23201e" stroke-width="7" stroke-linecap="round"/>
+              <!-- Sitting body -->
+              <path d="M54 138 Q56 96 80 78 Q106 76 112 106 Q116 128 110 140 Z" fill="#f7f4ed"/>
+              <!-- Spots on body -->
+              <ellipse cx="70" cy="112" rx="7" ry="6" fill="#23201e"/>
+              <ellipse cx="86" cy="126" rx="8" ry="6" fill="#23201e"/>
+              <ellipse cx="98" cy="106" rx="6" ry="7" fill="#23201e"/>
+              <!-- Head -->
+              <path d="M78 78 Q72 52 94 46 Q112 46 122 58 L138 63 Q142 68 134 76 L112 80 Q96 86 78 78 Z" fill="#f7f4ed"/>
+              <!-- Ear -->
+              <path d="M88 54 Q70 58 64 78 Q76 86 86 72 Z" fill="#f7f4ed" stroke="#ded7c8" stroke-width="1.5"/>
+              <ellipse cx="76" cy="68" rx="6" ry="7" fill="#23201e"/>
+              <ellipse cx="92" cy="52" rx="5" ry="4" fill="#23201e"/>
+              <!-- Eye, nose, cheek, smile -->
+              <circle cx="109" cy="58" r="2.8" fill="#23201e"/>
+              <circle cx="136" cy="65" r="3.4" fill="#23201e"/>
+              <circle cx="106" cy="67" r="5" fill="#df7a68" opacity="0.65"/>
+              <path d="M120 71 Q124 75 129 72" fill="none" stroke="#4a403a" stroke-width="2" stroke-linecap="round"/>
+              <!-- Red ribbon bow -->
+              <path d="M82 82 Q100 88 112 80" fill="none" stroke="#c03228" stroke-width="6" stroke-linecap="round"/>
+              <path d="M110 80 L124 72 L120 84 Z M110 80 L126 88 L116 94 Z" fill="#c03228"/>
+              <!-- Garland wrap -->
+              <path d="M62 96 Q88 114 116 96" fill="none" stroke="#225232" stroke-width="10" stroke-linecap="round"/>
+              <path d="M52 118 Q84 140 120 116" fill="none" stroke="#225232" stroke-width="10" stroke-linecap="round"/>
+              <!-- Ornaments -->
+              <circle cx="64" cy="106" r="5.5" fill="#d93829"/>
+              <circle cx="78" cy="118" r="5.5" fill="#9b3d8f"/>
+              <circle cx="94" cy="122" r="5.5" fill="#f0b929"/>
+              <circle cx="110" cy="112" r="5.5" fill="#6b93c9"/>
+              <circle cx="58" cy="130" r="5" fill="#e67e22"/>
+              <circle cx="88" cy="136" r="5" fill="#2e5fa8"/>
+            </svg>
+
+            <svg class="sticker-car" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vintage red Fiat 500 carrying a Christmas tree">
+              <!-- Roof Pine Tree -->
+              <path d="M24 52 Q68 38 114 44 L176 42 Q188 42 192 50 Q188 58 176 58 L114 60 Q68 62 24 52 Z" fill="#214d2f"/>
+              <path d="M36 48 Q74 26 112 32 Q148 24 180 42 L112 52 Z" fill="#2b613c"/>
+              <path d="M168 48 L196 46 L196 55 L168 57 Z" fill="#5c3a21"/>
+              <!-- Snow dusting on tree -->
+              <path d="M38 45 Q54 34 72 38 Q92 28 114 34 Q134 26 154 36" fill="none" stroke="#f7f9fb" stroke-width="4" stroke-linecap="round" opacity="0.92"/>
+              <!-- Roof rack -->
+              <path d="M84 62 L152 62 M92 62 L92 70 M144 62 L144 70" stroke="#7c8791" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Car body (red Fiat 500 facing left) -->
+              <path d="M28 118 Q24 98 44 92 L68 88 Q82 68 116 68 L150 68 Q174 70 184 94 Q194 100 190 118 Z" fill="#b82924" stroke="#8a1a16" stroke-width="1.5"/>
+              <!-- Windows -->
+              <path d="M78 88 Q88 73 114 73 L122 73 L122 90 L78 90 Z" fill="#568299" stroke="#eef3f7" stroke-width="2"/>
+              <path d="M128 73 L148 73 Q166 75 172 90 L128 90 Z" fill="#568299" stroke="#eef3f7" stroke-width="2"/>
+              <!-- Door seam & handle -->
+              <path d="M125 90 L125 117" stroke="#8a1a16" stroke-width="1.5"/>
+              <rect x="112" y="96" width="8" height="2.5" rx="1" fill="#e5e9ed"/>
+              <!-- Bumpers -->
+              <path d="M22 114 L36 114 M180 114 L196 114" stroke="#d5dce2" stroke-width="4" stroke-linecap="round"/>
+              <!-- Wheels -->
+              <circle cx="62" cy="120" r="18" fill="#1e1e1e"/>
+              <circle cx="62" cy="120" r="11" fill="#f2f4f6"/>
+              <circle cx="62" cy="120" r="5" fill="#9ea6ae"/>
+              <circle cx="158" cy="120" r="18" fill="#1e1e1e"/>
+              <circle cx="158" cy="120" r="11" fill="#f2f4f6"/>
+              <circle cx="158" cy="120" r="5" fill="#9ea6ae"/>
+            </svg>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer 3: Envelope Front + Tear Strip + Vintage Felt Elf Sticker -->
+      <div class="layer-front" id="layer-front">
+        <div class="envelope-body">
+          <div class="stamp" aria-hidden="true">
+            <div class="stamp-inner">
+              <span>NORTH</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l2.4 6.6L21 9l-5 4.4L17.4 20 12 16.5 6.6 20 8 13.4 3 9l6.6-.4z"/>
+              </svg>
+              <span>POLE</span>
+            </div>
+          </div>
+
+          <div class="address-block">
+            <div class="address-label">To:</div>
+            <div class="address-name" id="env-recipient">JP</div>
+          </div>
+        </div>
+
+        <!-- Cute Vintage Felt Elf Sticker (strictly inside .layer-front) -->
+        <svg class="elf-sticker" viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vintage felt elf sticker">
+          <!-- Left & Right Ears -->
+          <path d="M28 56 L10 44 L23 66 Z" fill="#f3dfc4" stroke="#d9b993" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M92 56 L110 44 L97 66 Z" fill="#f3dfc4" stroke="#d9b993" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- Inner ear blush -->
+          <path d="M25 56 L14 48 L22 61 Z" fill="#e69a83" opacity="0.7"/>
+          <path d="M95 56 L106 48 L98 61 Z" fill="#e69a83" opacity="0.7"/>
+          <!-- Legs -->
+          <rect x="44" y="112" width="12" height="18" rx="3" fill="#e8d6b8"/>
+          <rect x="64" y="112" width="12" height="18" rx="3" fill="#e8d6b8"/>
+          <path d="M44 117 h12 M44 123 h12 M64 117 h12 M64 123 h12" stroke="#c39a45" stroke-width="2.5"/>
+          <!-- Green cuff socks -->
+          <path d="M41 124 h18 l-2 8 h-14 z" fill="#234d2e"/>
+          <path d="M61 124 h18 l-2 8 h-14 z" fill="#234d2e"/>
+          <!-- Red curled elf shoes -->
+          <path d="M58 131 L58 143 Q40 146 24 142 Q16 140 18 132 Q20 125 28 128 Q26 134 33 135 Q41 135 45 130 Z" fill="#b8332a"/>
+          <path d="M62 131 L62 143 Q80 146 96 142 Q104 140 102 132 Q100 125 92 128 Q94 134 87 135 Q79 135 75 130 Z" fill="#b8332a"/>
+          <!-- Arms / Sleeves -->
+          <path d="M42 78 L20 104 L30 112 L48 92 Z" fill="#234d2e"/>
+          <path d="M78 78 L100 104 L90 112 L72 92 Z" fill="#234d2e"/>
+          <!-- Gold sleeve cuffs -->
+          <path d="M22 101 L32 109 L29 113 L19 105 Z" fill="#b38832"/>
+          <path d="M98 101 L88 109 L91 113 L101 105 Z" fill="#b38832"/>
+          <!-- Hands -->
+          <circle cx="22" cy="111" r="6" fill="#f3dfc4"/>
+          <circle cx="98" cy="111" r="6" fill="#f3dfc4"/>
+          <!-- Green Tunic Body -->
+          <path d="M41 74 L79 74 L89 116 L31 116 Z" fill="#1e4528"/>
+          <!-- Gold Zig-Zag Collar -->
+          <path d="M36 72 L84 72 L88 86 L76 80 L69 92 L60 80 L51 92 L44 80 L32 86 Z" fill="#b38832"/>
+          <!-- Head -->
+          <ellipse cx="60" cy="56" rx="28" ry="23" fill="#f3dfc4"/>
+          <!-- Dark green bangs peeking under hat -->
+          <path d="M39 42 Q60 32 81 42 L76 49 L68 42 L61 50 L53 42 L45 48 Z" fill="#1e4528"/>
+          <!-- Rosy cheeks -->
+          <ellipse cx="42" cy="61" rx="7" ry="5" fill="#d96b52" opacity="0.65"/>
+          <ellipse cx="78" cy="61" rx="7" ry="5" fill="#d96b52" opacity="0.65"/>
+          <!-- Eyes -->
+          <circle cx="49" cy="55" r="4.5" fill="#1f3b26"/>
+          <circle cx="71" cy="55" r="4.5" fill="#1f3b26"/>
+          <circle cx="50.5" cy="53.5" r="1.4" fill="#ffffff" opacity="0.85"/>
+          <circle cx="72.5" cy="53.5" r="1.4" fill="#ffffff" opacity="0.85"/>
+          <!-- Red nose -->
+          <path d="M60 54 L63 62 L57 62 Z" fill="#b8332a"/>
+          <!-- Gentle smile -->
+          <path d="M55 66 Q60 70 65 66" fill="none" stroke="#8c3b2c" stroke-width="2" stroke-linecap="round"/>
+          <!-- Red pointed felt hat -->
+          <path d="M29 45 Q52 14 70 6 Q82 14 91 45 Q60 37 29 45 Z" fill="#b8332a"/>
+          <path d="M62 12 Q74 20 84 41" fill="none" stroke="#96241d" stroke-width="2" opacity="0.4"/>
+        </svg>
+
+        <!-- Interactive 3-Part Tear Strip -->
+        <div class="strip-zone" id="strip-zone" role="slider" aria-label="Drag left to tear open envelope" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+          <div class="strip-part strip-attached" id="strip-attached">
+            <span class="strip-hint">&larr; Tear here</span>
+          </div>
+          <div class="strip-part strip-torn" id="strip-torn"></div>
+          <div class="strip-curl" id="strip-curl"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="helper-text" id="helper-text">Drag the red strip from right to left to open</div>
+  </main>
+
+  <!-- Peeking Hidden Photo/Video Card -->
+  <div class="hidden-video-card" id="hidden-video-card" role="button" tabindex="0" aria-label="Click to reveal hidden holiday video">
+    <span class="peek-badge" id="peek-badge">Click to reveal</span>
+    <div class="video-frame">
+      <video id="holiday-video" src="video_1.mp4" autoplay loop playsinline controls></video>
+      <div class="video-fallback" id="video-fallback">
+        <strong>Place <code>video_1.mp4</code> next to <code>index.html</code></strong>
+        <span>Your animated Merry Christmas video will play right here with automatic white-margin blending.</span>
+      </div>
+    </div>
+    <div class="video-caption">
+      <span>Merry Christmas, JP!</span>
+      <button class="btn-back-letter" id="btn-back-letter" type="button">&larr; Back to Letter</button>
+    </div>
+  </div>
+
+  <!-- Subtle Bottom Pill Controls -->
+  <div class="controls">
+    <button class="btn" id="btn-edit" type="button">Edit Letter</button>
+    <button class="btn btn-primary" id="btn-reset" type="button">Fold &amp; Seal Again</button>
+  </div>
+
+  <!-- Edit Letter Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h2 id="modal-title">Edit Letter</h2>
+      <div class="field">
+        <label for="input-recipient">Envelope Recipient</label>
+        <input type="text" id="input-recipient" value="JP" />
+      </div>
+      <div class="field">
+        <label for="input-greeting">Greeting</label>
+        <input type="text" id="input-greeting" value="Dear JP" />
+      </div>
+      <div class="field">
+        <label for="input-p1">Paragraph 1</label>
+        <textarea id="input-p1" rows="2">You’re the best gift I could ever ask for. Too bad you’re non-refundable.</textarea>
+      </div>
+      <div class="field">
+        <label for="input-p2">Paragraph 2</label>
+        <textarea id="input-p2" rows="2">Hyvää joulua to my favorite handsome man—even if you are a little lyhyt!, rakas.</textarea>
+      </div>
+      <div class="field">
+        <label for="input-signature">Signature</label>
+        <input type="text" id="input-signature" value="Rakkaudella, Pop" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-dark" id="btn-cancel" type="button">Cancel</button>
+        <button class="btn btn-primary" id="btn-save" type="button">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------------------------------------------------------
+         1. Deterministic 240-point Jagged Perforation (seed = 11)
+         --------------------------------------------------------- */
+      function buildPerforationPaths() {
+        var count = 240;
+        var seed = 11; // LCG fixed seed so every refresh has the exact same tear edge
+        function nextRand() {
+          seed = (seed * 16807) % 2147483647;
+          return seed / 2147483647;
+        }
+
+        var baseY = 0.176;
+        var frontPoints = [];
+        var stripPoints = [];
+
+        for (var i = 0; i <= count; i++) {
+          var x = i / count;
+          var phase = (i % 4) / 4;
+          var arc = Math.sin(phase * Math.PI) * 0.011;
+          var jitter = (nextRand() - 0.5) * 0.004;
+          var yEnv = baseY + arc + jitter;
+          frontPoints.push([x, yEnv]);
+          var yStrip = Math.min(1, Math.max(0.84, yEnv / (baseY + 0.013)));
+          stripPoints.push([x, yStrip]);
+        }
+
+        var frontD = "M0," + frontPoints[0][1].toFixed(4);
+        for (var f = 1; f < frontPoints.length; f++) {
+          frontD += " L" + frontPoints[f][0].toFixed(4) + "," + frontPoints[f][1].toFixed(4);
+        }
+        frontD += " L1,1 L0,1 Z";
+
+        var stripD = "M0,0 L1,0 L1," + stripPoints[stripPoints.length - 1][1].toFixed(4);
+        for (var s = stripPoints.length - 2; s >= 0; s--) {
+          stripD += " L" + stripPoints[s][0].toFixed(4) + "," + stripPoints[s][1].toFixed(4);
+        }
+        stripD += " Z";
+
+        document.getElementById("env-front-path").setAttribute("d", frontD);
+        document.getElementById("tear-strip-path").setAttribute("d", stripD);
+      }
+
+      /* ---------------------------------------------------------
+         2. DOM References & State
+         --------------------------------------------------------- */
+      var scene = document.getElementById("scene");
+      var layerBack = document.getElementById("layer-back");
+      var layerFront = document.getElementById("layer-front");
+      var layerLetter = document.getElementById("layer-letter");
+      var panelTop = document.getElementById("panel-top");
+      var panelBottom = document.getElementById("panel-bottom");
+      var shadowTopFront = document.getElementById("shadow-top-front");
+      var shadowBottomFront = document.getElementById("shadow-bottom-front");
+
+      var stripZone = document.getElementById("strip-zone");
+      var stripTorn = document.getElementById("strip-torn");
+      var stripCurl = document.getElementById("strip-curl");
+      var helperText = document.getElementById("helper-text");
+
+      var btnReset = document.getElementById("btn-reset");
+      var btnEdit = document.getElementById("btn-edit");
+      var modalBackdrop = document.getElementById("modal-backdrop");
+      var btnCancel = document.getElementById("btn-cancel");
+      var btnSave = document.getElementById("btn-save");
+      var hiddenVideoCard = document.getElementById("hidden-video-card");
+      var holidayVideo = document.getElementById("holiday-video");
+      var videoFallback = document.getElementById("video-fallback");
+      var btnBackLetter = document.getElementById("btn-back-letter");
+
+      var isDragging = false;
+      var isOpen = false;
+      var isAnimating = false;
+      var currentP = 100; // percentage from left (100 = sealed, 0 = fully torn)
+
+      function setStripProgress(pct) {
+        currentP = Math.max(0, Math.min(100, pct));
+        stripZone.style.setProperty("--p", currentP + "%");
+        stripZone.setAttribute("aria-valuenow", Math.round(100 - currentP));
+        var tornActive = currentP < 99.5;
+        stripTorn.classList.toggle("active", tornActive);
+        stripCurl.classList.toggle("active", tornActive);
+      }
+
+      function animateEl(el, keyframes, options) {
+        if (!el || !el.animate) {
+          return Promise.resolve();
+        }
+        return el.animate(keyframes, Object.assign({ fill: "forwards", easing: "cubic-bezier(0.22, 1, 0.36, 1)" }, options)).finished.catch(function () {});
+      }
+
+      /* ---------------------------------------------------------
+         3. Interactive Drag & Spring-Back Logic (1/3 threshold)
+         --------------------------------------------------------- */
+      function getPercentFromClientX(clientX) {
+        var rect = stripZone.getBoundingClientRect();
+        if (rect.width <= 0) return 100;
+        return ((clientX - rect.left) / rect.width) * 100;
+      }
+
+      function springBack() {
+        var start = currentP;
+        var duration = 260;
+        var startTime = performance.now();
+        function tick(now) {
+          var t = Math.min(1, (now - startTime) / duration);
+          var eased = 1 - Math.pow(1 - t, 3);
+          setStripProgress(start + (100 - start) * eased);
+          if (t < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            setStripProgress(100);
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      stripZone.addEventListener("pointerdown", function (e) {
+        if (isOpen || isAnimating) return;
+        isDragging = true;
+        stripZone.setPointerCapture(e.pointerId);
+        var pct = getPercentFromClientX(e.clientX);
+        if (pct < 98) {
+          setStripProgress(pct);
+        }
+      });
+
+      stripZone.addEventListener("pointermove", function (e) {
+        if (!isDragging || isOpen || isAnimating) return;
+        var pct = getPercentFromClientX(e.clientX);
+        if (pct < currentP) {
+          setStripProgress(pct);
+        }
+      });
+
+      function finishDrag() {
+        if (!isDragging || isOpen || isAnimating) return;
+        isDragging = false;
+        var tornRatio = 1 - currentP / 100;
+        if (tornRatio < 1 / 3) {
+          springBack();
+        } else {
+          openLetter();
+        }
+      }
+
+      stripZone.addEventListener("pointerup", finishDrag);
+      stripZone.addEventListener("pointercancel", finishDrag);
+
+      stripZone.addEventListener("keydown", function (e) {
+        if ((e.key === "Enter" || e.key === " ") && !isOpen && !isAnimating) {
+          e.preventDefault();
+          openLetter();
+        }
+      });
+
+      /* ---------------------------------------------------------
+         4. Web Animations API Choreography (openLetter)
+         --------------------------------------------------------- */
+      async function openLetter() {
+        if (isOpen || isAnimating) return;
+        isAnimating = true;
+        isOpen = true;
+        helperText.style.opacity = "0";
+        stripZone.classList.add("torn-away");
+
+        // Tear strip completely away
+        setStripProgress(0);
+        await animateEl(
+          stripZone,
+          [
+            { transform: "translateX(0px) rotate(0deg)", opacity: 1 },
+            { transform: "translateX(-160px) translateY(36px) rotate(-18deg)", opacity: 0 }
+          ],
+          { duration: 420 }
+        );
+
+        // Straighten scene & lift letter upward
+        await Promise.all([
+          animateEl(scene, [{ transform: "rotate(-2deg)" }, { transform: "rotate(0deg)" }], { duration: 600 }),
+          animateEl(layerLetter, [{ transform: "translateY(0px)" }, { transform: "translateY(-195px)" }], { duration: 720 })
+        ]);
+
+        // Bring letter in front (.letter-out -> z-index: 4)
+        layerLetter.classList.add("letter-out");
+
+        // Drop envelope down & fade out while centering letter
+        await Promise.all([
+          animateEl(layerBack, [{ transform: "translateY(0px)", opacity: 1 }, { transform: "translateY(140px) rotate(3deg)", opacity: 0 }], { duration: 620 }),
+          animateEl(layerFront, [{ transform: "translateY(0px)", opacity: 1 }, { transform: "translateY(140px) rotate(3deg)", opacity: 0 }], { duration: 620 }),
+          animateEl(layerLetter, [{ transform: "translateY(-195px)" }, { transform: "translateY(0px)" }], { duration: 680 })
+        ]);
+
+        // Hide envelope front & elf completely once dropped away
+        layerFront.classList.add("opened");
+
+        // Unfold top & bottom flaps into one seamless single sheet
+        shadowTopFront.style.opacity = "0.5";
+        shadowBottomFront.style.opacity = "0.5";
+
+        await Promise.all([
+          animateEl(panelTop, [{ transform: "rotateX(-179.5deg)" }, { transform: "rotateX(0deg)" }], { duration: 780 }),
+          animateEl(panelBottom, [{ transform: "rotateX(179.5deg)" }, { transform: "rotateX(0deg)" }], { duration: 840 })
+        ]);
+
+        shadowTopFront.style.opacity = "0";
+        shadowBottomFront.style.opacity = "0";
+
+        // Reveal enlarged floating dog & car stickers and peeking video card
+        layerLetter.classList.add("unfolded");
+        hiddenVideoCard.classList.add("peeking");
+
+        isAnimating = false;
+      }
+
+      /* ---------------------------------------------------------
+         5. Peeking Video Card Reveal & Back to Letter
+         --------------------------------------------------------- */
+      function showHolidayVideo() {
+        if (!hiddenVideoCard.classList.contains("peeking") || hiddenVideoCard.classList.contains("expanded")) return;
+        layerLetter.classList.add("letter-hidden");
+        hiddenVideoCard.classList.remove("peeking");
+        hiddenVideoCard.classList.add("expanded");
+        if (holidayVideo && typeof holidayVideo.play === "function") {
+          holidayVideo.play().catch(function () {});
+        }
+      }
+
+      function backToLetter(e) {
+        if (e) e.stopPropagation();
+        hiddenVideoCard.classList.remove("expanded");
+        hiddenVideoCard.classList.add("peeking");
+        layerLetter.classList.remove("letter-hidden");
+      }
+
+      hiddenVideoCard.addEventListener("click", showHolidayVideo);
+      hiddenVideoCard.addEventListener("keydown", function (e) {
+        if ((e.key === "Enter" || e.key === " ") && hiddenVideoCard.classList.contains("peeking")) {
+          e.preventDefault();
+          showHolidayVideo();
+        }
+      });
+      btnBackLetter.addEventListener("click", backToLetter);
+
+      if (holidayVideo) {
+        holidayVideo.addEventListener("error", function () {
+          videoFallback.classList.add("show");
+          holidayVideo.style.display = "none";
+        });
+        holidayVideo.addEventListener("loadeddata", function () {
+          videoFallback.classList.remove("show");
+          holidayVideo.style.display = "block";
+        });
+      }
+
+      /* ---------------------------------------------------------
+         6. Reset (Fold & Seal Again)
+         --------------------------------------------------------- */
+      function resetAll() {
+        isAnimating = false;
+        isDragging = false;
+        isOpen = false;
+
+        [scene, layerBack, layerFront, layerLetter, stripZone, panelTop, panelBottom].forEach(function (el) {
+          if (el && el.getAnimations) {
+            el.getAnimations().forEach(function (a) { a.cancel(); });
+          }
+        });
+
+        layerLetter.classList.remove("letter-out", "unfolded", "letter-hidden");
+        layerFront.classList.remove("opened");
+        hiddenVideoCard.classList.remove("peeking", "expanded");
+        stripZone.classList.remove("torn-away");
+        shadowTopFront.style.opacity = "0";
+        shadowBottomFront.style.opacity = "0";
+        helperText.style.opacity = "1";
+        setStripProgress(100);
+      }
+
+      btnReset.addEventListener("click", resetAll);
+
+      /* ---------------------------------------------------------
+         7. Edit Letter Modal
+         --------------------------------------------------------- */
+      function openModal() {
+        modalBackdrop.classList.add("open");
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("open");
+      }
+
+      btnEdit.addEventListener("click", openModal);
+      btnCancel.addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", function (e) {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      btnSave.addEventListener("click", function () {
+        document.getElementById("env-recipient").textContent = document.getElementById("input-recipient").value.trim() || "JP";
+        document.getElementById("letter-greeting").textContent = document.getElementById("input-greeting").value;
+        document.getElementById("letter-p1").textContent = document.getElementById("input-p1").value;
+        document.getElementById("letter-p2").textContent = document.getElementById("input-p2").value;
+        document.getElementById("letter-signature").textContent = document.getElementById("input-signature").value;
+        closeModal();
+      });
+
+      // Initialize immediately on load
+      buildPerforationPaths();
+      setStripProgress(100);
+    })();
+  </script>
+</body>
+</html>
